@@ -80,7 +80,8 @@ async def GeNeRaTeAccEss(uid , password):
         "client_id": "100067"}
     async with aiohttp.ClientSession() as session:
         async with session.post(url, headers=Hr, data=data) as response:
-            if response.status != 200: return "Failed to get access token"
+  
+            if response.status != 200: return (None, None)
             data = await response.json()
             open_id = data.get("open_id")
             access_token = data.get("access_token")
@@ -675,4 +676,8 @@ async def StarTinG():
 
 
 if __name__ == '__main__':
+    flask_thread = threading.Thread(target=run_flask, daemon=True)
+    flask_thread.start()
+    asyncio.run(StarTinG())
+
     asyncio.run(StarTinG())
